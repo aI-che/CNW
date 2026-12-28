@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "description": "CNW Protocol v1 cross-language (TypeScript & Dart) golden test vectors",
+  "contactSalt": "cnw-v1-contact-salt",
+  "keyPairs": {
+    "alice": {
+      "privateKeyHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+      "publicKeyHex": "79b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664"
+    },
+    "gateway": {
+      "privateKeyHex": "a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0",
+      "publicKeyHex": "0b47823e71095dd59be78ac271c576ef389f87b64561ab07cf9a4ebcd02d2041"
+    }
+  },
+  "contactHashes": [
+    {
+      "input": "+90 555 123 4567",
+      "normalized": "+905551234567",
+      "hashHex": "ce615a51e85edcb5"
+    },
+    {
+      "input": "Aile@Example.COM",
+      "normalized": "aile@example.com",
+      "hashHex": "41409a29592cc74b"
+    }
+  ],
+  "packets": [
+    {
+      "name": "sos_full",
+      "signer": "alice",
+      "packet": {
+        "version": 1,
+        "packetId": "019352f0-0000-7000-8000-000000000001",
+        "type": "SOS",
+        "priority": 0,
+        "ttl": 15,
+        "hopCount": 0,
+        "createdAt": 1760000000000,
+        "senderPubKey": "79b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664",
+        "payload": {
+          "lat": 41.0082376,
+          "lng": 28.9783589,
+          "accuracyM": 12,
+          "batteryPct": 37,
+          "urgency": 1,
+          "peopleCount": 3,
+          "note": "Enkaz altındayım, 3 kişi!",
+          "contactHashes": [
+            "ce615a51e85edcb5",
+            "41409a29592cc74b"
+          ]
+        },
+        "signature": "2329807c284876a9fa4250e523b8e02cd3c8ee7ac325ebd0df5d50026bba0f409bd8187779ce5cfb2e1d304b0da72b2f936892a187b43fe0f6305357d065c502"
+      },
+      "signingPreimageHex": "010100019352f000007000800000000000000100000199c82cc00079b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664003c0718715c481145bf25000c2501031c456e6b617a20616c74c4b16e646179c4b16d2c2033206b69c59f692102ce615a51e85edcb541409a29592cc74b",
+      "wireHex": "434d0101000f00019352f000007000800000000000000100000199c82cc00079b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664003c0718715c481145bf25000c2501031c456e6b617a20616c74c4b16e646179c4b16d2c2033206b69c59f692102ce615a51e85edcb541409a29592cc74b2329807c284876a9fa4250e523b8e02cd3c8ee7ac325ebd0df5d50026bba0f409bd8187779ce5cfb2e1d304b0da72b2f936892a187b43fe0f6305357d065c502",
+      "wireByteLength": 189
+    },
+    {
+      "name": "safe_standard",
+      "signer": "alice",
+      "packet": {
+        "version": 1,
+        "packetId": "019352f0-0000-7000-8000-000000000002",
+        "type": "SAFE",
+        "priority": 1,
+        "ttl": 15,
+        "hopCount": 0,
+        "createdAt": 1760000010000,
+        "senderPubKey": "79b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664",
+        "payload": {
+          "lat": 40.9876543,
+          "lng": 29.0234567,
+          "accuracyM": 8,
+          "batteryPct": 82,
+          "note": "Toplanma alanındayım.",
+          "contactHashes": [
+            "ce615a51e85edcb5"
+          ]
+        },
+        "signature": "805646108de6696dc18b8373ec3b94724ba7eb60e3ff661547bd68103a464d5541aa94d16664ed3873ac8f8cc8041b95398b4c54eef098476e6a41fc9b414b04"
+      },
+      "signingPreimageHex": "010201019352f000007000800000000000000200000199c82ce71079b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664002d0752186e383f114ca0c7000817546f706c616e6d6120616c616ec4b16e646179c4b16d2e01ce615a51e85edcb5",
+      "wireHex": "434d0102010f00019352f000007000800000000000000200000199c82ce71079b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664002d0752186e383f114ca0c7000817546f706c616e6d6120616c616ec4b16e646179c4b16d2e01ce615a51e85edcb5805646108de6696dc18b8373ec3b94724ba7eb60e3ff661547bd68103a464d5541aa94d16664ed3873ac8f8cc8041b95398b4c54eef098476e6a41fc9b414b04",
+      "wireByteLength": 174
+    },
+    {
+      "name": "ack_gateway",
+      "signer": "gateway",
+      "packet": {
+        "version": 1,
+        "packetId": "019352f0-0000-7000-8000-000000000003",
+        "type": "ACK",
+        "priority": 2,
+        "ttl": 12,
+        "hopCount": 0,
+        "createdAt": 1760000020000,
+        "senderPubKey": "0b47823e71095dd59be78ac271c576ef389f87b64561ab07cf9a4ebcd02d2041",
+        "payload": {
+          "ackPacketId": "019352f0-0000-7000-8000-000000000001",
+          "gatewayId": "gw-ist-01",
+          "receivedAt": 1760000019500
+        },
+        "signature": "67ff05623a45f0d42b9ba55534ee473cc864db86338011d136ae09922f52cb7554d63079a3f4a9238eb4cd0700457668e06732e6d6ddcac4bcb370bf72f11402"
+      },
+      "signingPreimageHex": "010302019352f000007000800000000000000300000199c82d0e200b47823e71095dd59be78ac271c576ef389f87b64561ab07cf9a4ebcd02d20410022019352f000007000800000000000000100000199c82d0c2c0967772d6973742d3031",
+      "wireHex": "434d0103020c00019352f000007000800000000000000300000199c82d0e200b47823e71095dd59be78ac271c576ef389f87b64561ab07cf9a4ebcd02d20410022019352f000007000800000000000000100000199c82d0c2c0967772d6973742d303167ff05623a45f0d42b9ba55534ee473cc864db86338011d136ae09922f52cb7554d63079a3f4a9238eb4cd0700457668e06732e6d6ddcac4bcb370bf72f11402",
+      "wireByteLength": 163
+    },
+    {
+      "name": "beacon_full",
+      "signer": "gateway",
+      "packet": {
+        "version": 1,
+        "packetId": "019352f0-0000-7000-8000-000000000004",
+        "type": "BEACON",
+        "priority": 3,
+        "ttl": 1,
+        "hopCount": 0,
+        "createdAt": 1760000030000,
+        "senderPubKey": "0b47823e71095dd59be78ac271c576ef389f87b64561ab07cf9a4ebcd02d2041",
+        "payload": {
+          "batteryPct": 95,
+          "transports": [
+            "BLE",
+            "WFD",
+            "GW"
+          ],
+          "summaryHash": "0123456789abcdef",
+          "lat": 41.01,
+          "lng": 28.97
+        },
+        "signature": "d0b856d4d5514b560d1638c5119609c381853e5e6d6cdc7c341aaa096b4f5c7379e10350aee0361c73b5aa3b0f8fdde8f94add2d88d2c37b80bfdc063a219206"
+      },
+      "signingPreimageHex": "010403019352f000007000800000000000000400000199c82d35300b47823e71095dd59be78ac271c576ef389f87b64561ab07cf9a4ebcd02d20410013035f070123456789abcdef1871a120114478a0",
+      "wireHex": "434d0104030100019352f000007000800000000000000400000199c82d35300b47823e71095dd59be78ac271c576ef389f87b64561ab07cf9a4ebcd02d20410013035f070123456789abcdef1871a120114478a0d0b856d4d5514b560d1638c5119609c381853e5e6d6cdc7c341aaa096b4f5c7379e10350aee0361c73b5aa3b0f8fdde8f94add2d88d2c37b80bfdc063a219206",
+      "wireByteLength": 148
+    },
+    {
+      "name": "sos_relayed_with_trace",
+      "signer": "alice",
+      "packet": {
+        "version": 1,
+        "packetId": "019352f0-0000-7000-8000-000000000005",
+        "type": "SOS",
+        "priority": 0,
+        "ttl": 12,
+        "hopCount": 3,
+        "createdAt": 1760000040000,
+        "senderPubKey": "79b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664",
+        "payload": {
+          "lat": 37.5858,
+          "lng": 36.9371,
+          "accuracyM": 20,
+          "batteryPct": 19,
+          "urgency": 2,
+          "note": "Yaralı var"
+        },
+        "trace": [
+          "aabbccdd",
+          "11223344",
+          "deadbeef"
+        ],
+        "signature": "55e4426091ad07cfc012b4a426af8eb1be3e11a62c6c5c11fbb3759aa94e4926a6f1f9bdf27035776b0f87a77b840eb86ae4ebbf50679c081a23f96b6126860c"
+      },
+      "signingPreimageHex": "010100019352f000007000800000000000000500000199c82d5c4079b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad0496640019021667235016042778001413020b596172616cc4b120766172",
+      "wireHex": "434d0101000c03019352f000007000800000000000000500000199c82d5c4079b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad0496640019021667235016042778001413020b596172616cc4b12076617255e4426091ad07cfc012b4a426af8eb1be3e11a62c6c5c11fbb3759aa94e4926a6f1f9bdf27035776b0f87a77b840eb86ae4ebbf50679c081a23f96b6126860c03aabbccdd11223344deadbeef",
+      "wireByteLength": 167
+    }
+  ]
+}
