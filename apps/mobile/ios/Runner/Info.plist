@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>CNW Afet Mesh</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>cnw_mobile</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(FLUTTER_BUILD_NAME)</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>CNW afet anında internetsiz BLE mesh ağı üzerinden SOS ve Güvendeyim paketlerini aktarmak için Bluetooth kullanır.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>CNW yakındaki afet cihazlarıyla BLE GATT üzerinden acil durum paketleri paylaşmak için Bluetooth çevre birimi modunu kullanır.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>CNW acil SOS ve Güvendeyim bildirimlerine güncel GPS konumunuzu eklemek için konum erişimine ihtiyaç duyar.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>CNW yakındaki cihazlarla yüksek hızlı Multipeer/P2P mesh paket eşitlemesi yapmak için yerel ağ erişimi kullanır.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_cnw-mesh._tcp</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>bluetooth-central</string>
+		<string>bluetooth-peripheral</string>
+	</array>
+	<key>UIStatusBarStyle</key>
+	<string>UIStatusBarStyleLightContent</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+</dict>
+</plist>
