@@ -1,0 +1,25 @@
+{
+  "name": "cnw-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CNW — İnternetsiz Afet & Deprem Mesh İletişim Ağı",
+  "workspaces": [
+    "packages/*",
+    "apps/backend",
+    "apps/web-map",
+    "apps/simulator"
+  ],
+  "scripts": {
+    "test:protocol": "npm test --workspace=@cnw/protocol",
+    "test:backend": "npm test --workspace=@cnw/backend",
+    "test:simulator": "npm test --workspace=@cnw/simulator",
+    "build:protocol": "npm run build --workspace=@cnw/protocol",
+    "build:backend": "npm run build --workspace=@cnw/backend",
+    "build:web-map": "npm run build --workspace=@cnw/web-map",
+    "build:simulator": "npm run build --workspace=@cnw/simulator",
+    "test": "npm run test:protocol && npm run test:backend && npm run test:simulator"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
